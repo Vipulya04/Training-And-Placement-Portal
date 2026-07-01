@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>git in</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images.jpg" alt="Logo">
+                <span>Traning and Placement Portal</span>
+            </div>
+            <ul class="nav-links">
+
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section -->
+        <main class="hero-section">
+            <div class="hero-content">
+                <h1 class="tagline">"From Learning to Earning!"</h1>
+                <div class="title-box">
+                    <div class="title-container">
+                        <h2 class="animated-text">
+                            Exploring The<br>
+                            Traning And Placement Cell
+                        </h2>
+                    </div>
+                </div>
+                <div class="login-buttons">
+                    <button class="login-btn student-login">
+                        Student Login
+                        <span class="arrow">→</span>
+                    </button>
+                    <button class="login-btn admin-login">
+                        Admin Login
+                        <span class="arrow">→</span>
+                    </button>
+                </div>
+            </div>
+            <div class="decorative-elements">
+                <div class="shapes">
+                    <div class="shape shape1"></div>
+                    <div class="shape shape2"></div>
+                    <div class="shape shape3"></div>
+                </div>
+                <div class="gradient-bg"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add this modal HTML just before closing body tag -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="login-form">
+                <h2>Login Form</h2>
+                <form id="loginForm" action="php/login.php" method="POST">
+                    <input type="hidden" name="role" id="userRole">
+                    <div class="form-group">
+                        <input type="text" name="email" placeholder="Email or Phone" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                    <button type="submit" class="login-submit">LOGIN</button>
+                </form>
+                <div id="studentSignup" style="display: none;">
+                    <p class="signup-text">Not a member? <a href="#" id="showSignup">Signup now</a></p>
+                </div>
+                <div id="adminSignup" style="display: none;">
+                    <p class="signup-text">Not registered? <a href="#" id="showAdminSignup">Register as Admin</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add signup modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="login-form">
+                <h2>Student Registration</h2>
+                <form id="signupForm" action="php/register.php" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="fullname" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="department" placeholder="Department" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="login-submit">REGISTER</button>
+                </form>
+                <p class="signup-text">Already have an account? <a href="#" id="showLogin">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add admin signup modal -->
+    <div id="adminSignupModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="login-form">
+                <h2>Admin Registration</h2>
+                <form id="adminSignupForm" action="php/admin_register.php" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="fullname" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="designation" placeholder="Designation" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="department" placeholder="Department" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="login-submit">REGISTER</button>
+                </form>
+                <p class="signup-text">Already have an account? <a href="#" id="showAdminLogin">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Resources -->
+    <section id="resources" class="resources-section">
+        <div class="resources-container">
+            <h2 class="section-title">Student Resources</h2>
+            <p class="section-subtitle">Explore training materials, placement drives, and career prep — no login required to browse.</p>
+
+            <div id="publicNotices" class="public-notices"></div>
+
+            <div class="domain-selector">
+                <h3>Select Your Domain</h3>
+                <div class="domain-grid">
+                    <button class="domain-btn active" data-domain="data-science">Data Science</button>
+                    <button class="domain-btn" data-domain="web-dev">Web Development</button>
+                    <button class="domain-btn" data-domain="ai-ml">AI & ML</button>
+                    <button class="domain-btn" data-domain="cloud">Cloud Computing</button>
+                    <button class="domain-btn" data-domain="cyber">Cybersecurity</button>
+                </div>
+            </div>
+
+            <div class="resource-categories">
+                <div class="resource-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Training Courses</h3>
+                    <div class="course-list" id="courseList"></div>
+                </div>
+
+                <div class="resource-card">
+                    <h3><i class="fas fa-briefcase"></i> Placement Opportunities</h3>
+                    <div class="materials-grid" id="jobsList"></div>
+                </div>
+
+                <div class="resource-card">
+                    <h3><i class="fas fa-play-circle"></i> Video Tutorials</h3>
+                    <div class="video-grid" id="videoList"></div>
+                </div>
+
+                <div class="resource-card">
+                    <h3><i class="fas fa-user-tie"></i> Interview Preparation</h3>
+                    <div class="interview-options">
+                        <button class="mock-interview-btn" id="mockInterviewBtn">Start Mock Interview</button>
+                        <div class="interview-resources">
+                            <a href="#" data-interview="common">Common HR Questions</a>
+                            <a href="#" data-interview="technical">Technical Topics</a>
+                            <a href="#" data-interview="aptitude">Aptitude Practice</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="info-section">
+        <div class="info-container">
+            <h2>About Training & Placement Cell</h2>
+            <p>The Training and Placement Cell bridges academia and industry by organizing campus recruitment drives, skill development workshops, internship programs, and career counselling for students across all departments.</p>
+            <div class="info-grid">
+                <div class="info-card"><strong>500+</strong><span>Students Placed</span></div>
+                <div class="info-card"><strong>50+</strong><span>Recruiting Partners</span></div>
+                <div class="info-card"><strong>100+</strong><span>Training Sessions</span></div>
+                <div class="info-card"><strong>95%</strong><span>Placement Rate</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faqs" class="info-section alt">
+        <div class="info-container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list" id="faqList"></div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="images.jpg" alt="Logo" > 
+                    <h3>Training and Placement Cell</h3>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#resources">Courses</a></li>
+                        <li><a href="#faqs">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="footer-section">
+                <h3>Join our community.</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link"><img src="facebook.png" alt="Facebook"></a>
+                    <a href="#" class="social-link"><img src="intagram.png" alt="Instagram"></a>
+                    <a href="#" class="social-link"><img src="twitter.png" alt="Twitter"></a>
+                    <a href="#" class="social-link"><img src="youtube.png" alt="YouTube"></a>
+                </div>
+            </div>
+    
+            <div id="contact" class="footer-section">
+                <h3>Contact Us</h3>
+                <p style="margin-bottom:1rem;opacity:0.9;font-size:0.9rem;">Training & Placement Cell, Main Building, Ground Floor</p>
+                <button type="button" class="contact-btn" id="openContactBtn">Send Message</button>
+            </div>
+        </div>
+    
+        <div class="footer-bottom">
+            <p>Training and Placement Cell</p>
+            <div class="footer-legal">
+               <p>&copy; SUJAL,VIPULYA,PRATIK,SARVESH</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content modal-wide">
+            <span class="close" data-close="videoModal">&times;</span>
+            <h2 id="videoModalTitle">Video Tutorial</h2>
+            <div class="video-wrapper" id="videoEmbed"></div>
+        </div>
+    </div>
+
+    <!-- Content Detail Modal -->
+    <div id="contentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="contentModal">&times;</span>
+            <h2 id="contentModalTitle"></h2>
+            <div id="contentModalBody" class="modal-body"></div>
+            <button type="button" class="login-submit" id="contentModalAction" style="margin-top:1rem;display:none;">Login to Enroll</button>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="contactModal">&times;</span>
+            <h2>Contact T&amp;P Cell</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="subject" placeholder="Subject" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="Your Message" rows="4" required style="width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;"></textarea>
+                </div>
+                <button type="submit" class="login-submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mock Interview Modal -->
+    <div id="interviewModal" class="modal">
+        <div class="modal-content modal-wide">
+            <span class="close" data-close="interviewModal">&times;</span>
+            <h2 id="interviewModalTitle">Interview Preparation</h2>
+            <div id="interviewModalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="site-toast"></div>
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">↑</button>
+    
+    <style>
+        .footer { background: #2C3E50; color: white; padding: 60px 0 20px; margin-top: 80px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+        .footer-logo img { height: 40px; }
+        .footer-links ul { list-style: none; padding: 0; }
+        .footer-links ul li a { color: #fff; transition: color 0.3s; }
+        .footer-links ul li a:hover { color: #fff; }
+        .social-links { display: flex; gap: 15px; }
+        .social-link { 
+            width: 40px; 
+            height: 40px; 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            transition: background 0.3s; 
+        }
+        .social-link:hover { background: rgba(255,255,255,0.2); }
+        .social-link img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        .contact-btn { display: inline-block; padding: 12px 24px; background: transparent; border: 2px solid white; color: white; text-decoration: none; border-radius: 4px; transition: all 0.3s; }
+        .contact-btn:hover { background: white; color: #2C3E50; }
+        .footer-bottom { margin-top: 60px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; }
+        .footer-legal a { color: #ffffff90; text-decoration: none; }
+        .footer-legal a:hover { color: #fff; }
+        .contact-btn { cursor: pointer; font-family: inherit; }
+    </style>
+    
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+    
+
+    <script src="js/main.js"></script>
+</body>
+</html> 
